@@ -1,0 +1,51 @@
+:root {
+    --canopy-green: #154c33;
+    --canopy-hover: #0e3623;
+}
+
+/* Ensure menu images are uniform in size without distorting */
+.menu-img {
+    height: 180px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Canopy Brews Card styling */
+.card-menu {
+    border: none;
+    border-radius: 8px;
+    overflow: hidden; /* ensures image corners clip nicely */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.card-menu:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(21, 76, 51, 0.15);
+}
+
+/* Force primary buttons to use theme colors */
+.btn-primary {
+    background-color: var(--canopy-green) !important;
+    border-color: var(--canopy-green) !important;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--canopy-hover) !important;
+    border-color: var(--canopy-hover) !important;
+}
+
+/* Print styling */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .col-md-4, .col-md-4 * {
+        visibility: visible;
+    }
+    .col-md-4 {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
